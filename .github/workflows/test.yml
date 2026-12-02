@@ -1,6 +1,11 @@
 name: Test
 
-on: [push, pull_request]
+# Why not `on: [push, pull_request]`: PR のブランチへ push すると両方が走り、同じコミットを2回ずつ
+# composer install することになって、GitHub の codeload が HTTP 429（レート制限）で失敗する原因になった。
+on:
+  push:
+    branches: [master]
+  pull_request:
 
 # Boots a-blog cms + MySQL with the bundled docker-compose.yml and runs the checks inside the
 # container (the appleple/acms all-in-one image). The image tag encodes both versions as
@@ -9,6 +14,10 @@ on: [push, pull_request]
 #
 # Branch protection should require the aggregate "test" job below — not the individual matrix
 # cells — so adding a new a-blog cms version never means editing the ruleset.
+env:
+  # composer が GitHub から依存を取るときの認証。未認証だと codeload が HTTP 429 を返すことがある。
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
+
 jobs:
   # Version-range checks. phpcs (PHPCompatibility testVersion 8.1-8.5) and phpstan (phpVersion
   # 8.1-8.5) analyse the whole range regardless of the runtime PHP, so they run once.
@@ -21,7 +30,7 @@ jobs:
         run: docker compose up -d --wait
 
       - name: Install dependencies
-        run: docker compose exec -T acms bash -lc "cd /workspace && composer install --no-interaction --no-progress && composer install --working-dir=src --no-interaction --no-progress"
+        run: docker compose exec -T -e COMPOSER_AUTH acms bash -lc "cd /workspace && composer install --no-interaction --no-progress && composer install --working-dir=src --no-interaction --no-progress"
 
       - name: Coding standards (PHP_CodeSniffer)
         run: docker compose exec -T acms bash -lc "cd /workspace && composer lint"
@@ -60,7 +69,7 @@ jobs:
       # the freshly-changed constraint. matrix.acms is a trusted, workflow-defined value;
       # single-quoted to avoid the shell globbing ".*".
       - name: Install dependencies (testing-framework matched to a-blog cms ${{ matrix.acms }})
-        run: docker compose exec -T acms bash -lc "cd /workspace && composer require --dev --no-interaction --no-progress 'ablogcms/testing-framework:${{ matrix.acms }}.*' && composer install --working-dir=src --no-interaction --no-progress"
+        run: docker compose exec -T -e COMPOSER_AUTH acms bash -lc "cd /workspace && composer require --dev --no-interaction --no-progress 'ablogcms/testing-framework:${{ matrix.acms }}.*' && composer install --working-dir=src --no-interaction --no-progress"
 
       - name: Create the test database schema
         # acms-create-database is a standalone CLI, so it does not read phpunit.xml's <env ACMS_ROOT>.
@@ -87,7 +96,7 @@ jobs:
         run: docker compose up -d --wait
 
       - name: Install dependencies
-        run: docker compose exec -T acms bash -lc "cd /workspace && composer install --no-interaction --no-progress && composer install --working-dir=src --no-interaction --no-progress"
+        run: docker compose exec -T -e COMPOSER_AUTH acms bash -lc "cd /workspace && composer install --no-interaction --no-progress && composer install --working-dir=src --no-interaction --no-progress"
 
       - name: Create the test database schema
         run: docker compose exec -T acms bash -lc "cd /workspace && ACMS_ROOT=/var/www/html ACMS_DB_HOST=db vendor/bin/acms-create-database"
