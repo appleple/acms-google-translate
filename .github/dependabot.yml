@@ -17,6 +17,10 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # 本体（a-blog cms）が同梱する Monolog は 2 系で、プラグインだけ 3 系にすると衝突するため、2 系に固定する
+      - dependency-name: monolog/monolog
+        update-types: ["version-update:semver-major"]
   # CI の道具なので、開発用の依存として扱う
   - package-ecosystem: github-actions
     directory: /
