@@ -1,0 +1,871 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Contracts\\Model\:\:__set\(\) with return type void returns mixed but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: ../src/Contracts/Model.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Contracts\\Model\:\:load\(\) has parameter \$item with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/Contracts/Model.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\Contracts\\Model\:\:\$columns type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/Contracts/Model.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 2
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:approvalDupe\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:approvalDupe\(\) has parameter \$eid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:approvalDupe\(\) has parameter \$newEid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:approvalDupe\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionBlogId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionBlogId\(\) has parameter \$Field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionBlogId\(\) has parameter \$fd with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionBlogId\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionCategoryId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionCategoryId\(\) has parameter \$Field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionCategoryId\(\) has parameter \$fd with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionCategoryId\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionEntryId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionEntryId\(\) has parameter \$Field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionEntryId\(\) has parameter \$fd with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionEntryId\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionId\(\) has parameter \$Field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionId\(\) has parameter \$fd with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:conversionId\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:dupe\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:dupe\(\) has parameter \$eid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:dupe\(\) has parameter \$newEid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:dupe\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Only booleans are allowed in &&, mixed given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 2
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 2
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, string given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 2
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, \(Acms\\Services\\Unit\\Contracts\\ImageUnit&Acms\\Services\\Unit\\Contracts\\Model\)\|null given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 3
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Parameter \#6 \$targetBid of static method Acms\\Services\\Facades\\Common\:\:saveField\(\) expects int\|null, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\DuplicateEntry\:\:\$config has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Static method Acms\\Services\\Facades\\Common\:\:saveField\(\) invoked with 7 parameters, 2\-6 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: ../src/DuplicateEntry.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 7
+			path: ../src/Engine.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 2
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:buildFieldData\(\) has parameter \$targetField with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:buildFieldData\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:changeParentCategory\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:changeParentCategory\(\) has parameter \$cid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:changeParentCategory\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:changeParentCategory\(\) has parameter \$toPid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:createCategory\(\) has parameter \$category with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:getEntryData\(\) has parameter \$eid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:getTranslateStatus\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:getTranslateStatus\(\) has parameter \$eid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:getTranslationFieldFromEid\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Engine\:\:setBaseLangCode\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 3
+			path: ../src/Engine.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, mixed given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 4
+			path: ../src/Engine.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Parameter \#2 \$def of method Field\:\:get\(\) expects int\|string\|null, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Parameter \#2 \$ord of method SQL_Select\:\:setOrder\(\) expects ''ASC''\|''asc''\|''DESC''\|''desc'', true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Engine.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 3
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:addVars\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:addVars\(\) has parameter \$entry with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:addVars\(\) has parameter \$lang with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:getJaBlogId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:getJaEntryId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:getStatusLabel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:getStatusLabel\(\) has parameter \$status with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:searchLocalizationData\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:searchLocalizationData\(\) has parameter \$eid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GET\\GoogleTranslate\\EntryList\:\:searchLocalizationData\(\) has parameter \$targetBid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 3
+			path: ../src/GET/GoogleTranslate/EntryList.php
+
+		-
+			message: '#^Call to function array_search\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:addHtml\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:addText\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:getHtml\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 2
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:getText\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 2
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:setTargetLanguage\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:translate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 2
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:\$htmlKeys type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:\$htmlTranslated type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:\$htmlTranslations type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:\$textKeys type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:\$textTranslated type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\GoogleTranslate\:\:\$textTranslations type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/GoogleTranslate.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: ../src/Hook.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Hook\:\:extendsGlobalVars\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/Hook.php
+
+		-
+			message: '#^Method Field\:\:set\(\) invoked with 3 parameters, 1\-2 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: ../src/Hook.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: ../src/Hook.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int\|null given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: ../src/Hook.php
+
+		-
+			message: '#^Only booleans are allowed in &&, mixed given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: ../src/Hook.php
+
+		-
+			message: '#^Only booleans are allowed in &&, string given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: ../src/Hook.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: ../src/Import.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Import\:\:__construct\(\) has parameter \$schema with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/Import.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Import\:\:buildEntry\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/Import.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Import\:\:import\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/Import.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Import\:\:updateStatus\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/Import.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Import\:\:updateStatus\(\) has parameter \$eid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/Import.php
+
+		-
+			message: '#^Variable \$entry in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: ../src/Import.php
+
+		-
+			message: '#^Variable property access on object\.$#'
+			identifier: property.dynamicName
+			count: 1
+			path: ../src/Import.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\Models\\Entry\:\:load\(\) has parameter \$item with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, mixed given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Parameter \#1 \$item of method Acms\\Plugins\\GoogleTranslate\\Models\\Entry\:\:load\(\) expects array, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Parameter \#1 \$type of method Acms\\Plugins\\GoogleTranslate\\Models\\Entry\:\:getNextSort\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and 1 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and 2 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and 3 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: ../src/Models/Entry.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 3
+			path: ../src/POST/GoogleTranslate/Config.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\Config\:\:reset\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/Config.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\Config\:\:reset\(\) has parameter \$bid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/Config.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\Config\:\:save\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/Config.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\Config\:\:save\(\) has parameter \$bid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/Config.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\Config\:\:save\(\) has parameter \$config with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/Config.php
+
+		-
+			message: '#^Call to an undefined method Acms\\Services\\Unit\\Contracts\\Model\:\:getCaptions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Call to an undefined method Acms\\Services\\Unit\\Contracts\\Model\:\:setAlt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Call to an undefined method Acms\\Services\\Unit\\Contracts\\Model\:\:setCaption\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Dynamic call to static method Acms\\Services\\Unit\\Contracts\\Model\<array\<string, mixed\>\>\:\:getUnitType\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 2
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 2
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:addToTranslationUnits\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:addToTranslationUnits\(\) has parameter \$googleTranslate with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:createGoogleTranslateMetaData\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:customValidate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:fixCategory\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:getTextUnitFormat\(\) has parameter \$tag with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:getTranslationUnits\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:getTranslationUnits\(\) has parameter \$googleTranslate with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:getTranslationUnits\(\) has parameter \$units with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:googleTranslate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:newLineEscape\(\) has parameter \$txt with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:newLineUnEscape\(\) has parameter \$txt with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, mixed given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Acms\\Services\\Unit\\UnitCollection\:\:walk\(\) expects callable\(Acms\\Services\\Unit\\Contracts\\Model\)\: mixed, Closure\(Acms\\Services\\Unit\\Contracts\\Model, mixed\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Parameter \#2 \$vals of method Field\:\:set\(\) expects array\|float\|int\|string\|null, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Return type \(Field\) of method Acms\\Plugins\\GoogleTranslate\\POST\\GoogleTranslate\\CreateEntry\:\:post\(\) should be covariant with return type \(Field_Validation\) of method ACMS_POST_Entry_Duplicate\:\:post\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: ../src/POST/GoogleTranslate/CreateEntry.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: ../src/ServiceProvider.php
+
+		-
+			message: '#^Dynamic call to static method Google\\Cloud\\Translate\\V3\\Client\\TranslationServiceClient\:\:locationName\(\)\.$#'
+			identifier: staticMethod.dynamicCall
+			count: 1
+			path: ../src/ServiceProvider.php
+
+		-
+			message: '#^Method Acms\\Plugins\\GoogleTranslate\\ServiceProvider\:\:init\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: ../src/ServiceProvider.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: ../src/ServiceProvider.php
+
+		-
+			message: '#^Property Acms\\Plugins\\GoogleTranslate\\ServiceProvider\:\:\$installTable has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: ../src/ServiceProvider.php

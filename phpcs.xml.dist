@@ -33,6 +33,7 @@
 
     <!-- 適用するファイル・ディレクトリ -->
     <file>src</file>
+    <file>tests</file>
 
     <!-- 除外するファイル・ディレクトリ -->
     <exclude-pattern>*/vendor/*</exclude-pattern>

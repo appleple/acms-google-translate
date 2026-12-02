@@ -44,15 +44,6 @@
         <td><a href="{url}" target="_blank">{title} - {code}</a></td>
         <td>
           <a href="{edit_url}" class="acms-admin-btn">編集</a>
-          <!-- BEGIN_IF [{base_bid}/eq/%{BID}] -->
-          <!-- BEGIN_IF [{base_bid}/neq/{relation_bid}] -->
-          <form action="" method="post" class="acms-admin-form acms-admin-inline">
-            <input type="submit" name="ACMS_POST_Entry_Delete" class="acms-admin-btn acms-admin-btn-danger" value="削除" onclick="javascript:return confirm('エントリーを削除します。よろしいですか？')" />
-            <input type="hidden" name="eid" value="{relation_eid}" />
-            <input type="hidden" name="redirect" value="%{CURRENT_URL}" />
-          </form>
-          <!-- END_IF -->
-          <!-- END_IF -->
         </td>
         <!-- ELSE -->
         <td>

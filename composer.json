@@ -7,8 +7,19 @@
         }
     },
     "scripts": {
-        "lint": "vendor/bin/phpcs --standard=phpcs.xml",
-        "format": "vendor/bin/phpcbf --standard=phpcs.xml",
+        "lint": "vendor/bin/phpcs --standard=phpcs.xml.dist",
+        "format": "vendor/bin/phpcbf --standard=phpcs.xml.dist",
+        "test": "vendor/bin/phpunit",
+        "test:coverage": [
+            "php -d pcov.enabled=1 -d pcov.directory=. -d \"pcov.exclude=~/vendor/~\" vendor/bin/phpunit --coverage-text --coverage-clover \"$PWD/coverage/clover.xml\"",
+            "@php scripts/check-coverage.php coverage/clover.xml 90"
+        ],
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ],
         "check:version": "vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 8.1-8.5 --ignore=./src/vendor/* ./src",
         "post-install-cmd": "\"vendor/bin/phpcs\" --config-set installed_paths vendor/phpcompatibility/php-compatibility",
         "post-update-cmd": "\"vendor/bin/phpcs\" --config-set installed_paths vendor/phpcompatibility/php-compatibility",
@@ -19,16 +30,23 @@
         "release:major": "@php scripts/release.php major"
     },
     "require-dev": {
-        "squizlabs/php_codesniffer": "^4.0",
+        "ablogcms/testing-framework": "3.2.*",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.1",
+        "ext-zip": "*",
         "phpcompatibility/php-compatibility": "^10.0@dev",
-        "dealerdirect/phpcodesniffer-composer-installer": "^1.1"
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^10.5",
+        "squizlabs/php_codesniffer": "^4.0"
     },
     "extra": {
         "acms-plugin-tools": {
-            "extras": ["docs"]
+            "extras": [
+                "docs"
+            ]
         }
     },
-    "prefer-stable" : true,
+    "prefer-stable": true,
     "config": {
         "platform": {
             "php": "8.5.0"
@@ -36,6 +54,12 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "phpcsstandards/composer-installer": true
+        },
+        "sort-packages": true
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Acms\\Plugins\\GoogleTranslate\\Tests\\": "tests/phpunit/"
         }
     }
 }

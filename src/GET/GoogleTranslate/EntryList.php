@@ -14,7 +14,8 @@ class EntryList extends ACMS_GET
 {
     public function get()
     {
-        if (empty(EID)) {
+        $entryId = $this->getEntryId();
+        if (empty($entryId)) {
             return '';
         }
         $tpl = new Template($this->tpl, new ACMS_Corrector());
@@ -43,8 +44,8 @@ class EntryList extends ACMS_GET
             if ($entry = $this->searchLocalizationData($jaEid, $targetBid)) {
                 $lang = $this->addVars($lang, $entry);
                 $managedGoogleTranslate = true;
-            } elseif ($targetBid === BID) {
-                $entry = ACMS_RAM::entry(EID);
+            } elseif ((int)$targetBid === BID) {
+                $entry = ACMS_RAM::entry($this->getEntryId());
                 $entry['status'] = 'original';
                 $lang = $this->addVars($lang, $entry);
                 $managedGoogleTranslate = true;
@@ -142,14 +143,26 @@ class EntryList extends ACMS_GET
         return $jaBid;
     }
 
+    /**
+     * 開いているエントリーの ID。
+     *
+     * 定数 EID はプロセスで一度しか決まらず、テストごとに変えられないため、差し替えられるメソッドにしている。
+     *
+     * @return int|null
+     */
+    protected function getEntryId(): ?int
+    {
+        return EID;
+    }
+
     protected function getJaEntryId()
     {
         $sql = SQL::newSelect('google_translate_entry');
-        $sql->addWhereOpr('relation_eid', EID);
+        $sql->addWhereOpr('relation_eid', $this->getEntryId());
         $sql->addWhereOpr('relation_bid', BID);
         $jaEid = DB::query($sql->get(dsn()), 'one');
         if (empty($jaEid)) {
-            $jaEid = EID;
+            $jaEid = $this->getEntryId();
         }
         return $jaEid;
     }

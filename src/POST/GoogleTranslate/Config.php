@@ -13,7 +13,7 @@ class Config extends ACMS_POST
 {
     public function post()
     {
-        if (!sessionWithAdministration()) {
+        if (!$this->isAdministrator()) {
             die();
         }
         $config = $this->extract('field');
@@ -71,5 +71,18 @@ class Config extends ACMS_POST
         $sql = SQL::newDelete('google_translate_blog');
         $sql->addWhereOpr('base_blog_id', $bid);
         DB::query($sql->get(dsn()), 'exec');
+    }
+
+    /**
+     * ログイン中のユーザーが、このブログの管理者か。
+     *
+     * 判定はログイン中のユーザーと所属ブログの定数（SUID / SBID）に依存し、テストごとに
+     * 変えられないため、差し替えられるメソッドにしている。
+     *
+     * @return bool
+     */
+    protected function isAdministrator(): bool
+    {
+        return sessionWithAdministration();
     }
 }

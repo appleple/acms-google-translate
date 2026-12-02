@@ -1,0 +1,36 @@
+includes:
+    # 導入時点の既存エラー。新規コードはベースラインに追加せず、修正する。
+    - phpstan/baseline.neon
+    # ablogcms/testing-framework 同梱。a-blog cms コアのシンボル（スタブ・定数）を供給する。
+    - vendor/ablogcms/testing-framework/phpstan/extension.neon
+    # 厳密比較・動的呼び出し禁止などの厳格ルール。
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+parameters:
+    level: 6
+    # 本番の対応 PHP は 8.1〜8.5。全レンジで解析する。
+    phpVersion:
+        min: 80100
+        max: 80500
+    paths:
+        - src
+        - tests/phpunit
+    excludePaths:
+        # プラグイン同梱のランタイム依存は解析対象外（シンボルのスキャンは継続する）。
+        analyse:
+            - src/vendor
+    scanDirectories:
+        # a-blog cms 本体コア（docker-compose.yml ではここに展開される）。
+        - /var/www/html/php
+    # マジックメソッド（__get / __set）で任意のプロパティを読み書きするモデルの基底。
+    universalObjectCratesClasses:
+        - Acms\Plugins\GoogleTranslate\Contracts\Model
+    ignoreErrors:
+        # Google Cloud のクライアントは final で、継承・モックできない。同じ translateText() を持つ代役を渡す。
+        -
+            message: '#Parameter \#1 \$client of class Acms\\Plugins\\GoogleTranslate\\GoogleTranslate constructor expects .*FakeTranslationClient given#'
+            identifier: argument.type
+            path: tests/phpunit/*
+        # PHPUnit のアサーションは `$this->` で呼ぶのが定石のため、テストに限り無視する。
+        -
+            identifier: staticMethod.dynamicCall
+            path: tests/phpunit/*

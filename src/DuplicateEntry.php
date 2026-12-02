@@ -96,7 +96,7 @@ class DuplicateEntry
         $row['entry_sort'] = $esort;
         $row['entry_user_sort'] = $usort;
         $row['entry_category_sort'] = $csort;
-        $row['entry_user_id'] = SUID;
+        $row['entry_user_id'] = $this->getUserId();
         $row['entry_blog_id'] = $targetBid;
         $SQL = SQL::newInsert('entry');
         foreach ($row as $fd => $val) {
@@ -211,9 +211,9 @@ class DuplicateEntry
 
         //------
         // sort
-        $esort = $entryRepository->nextSort($bid);
-        $usort = $entryRepository->nextUserSort($uid, $bid);
-        $csort = $entryRepository->nextCategorySort($cid, $bid);
+        $esort = $entryRepository->nextSort($targetBid);
+        $usort = $entryRepository->nextUserSort($uid, $targetBid);
+        $csort = $entryRepository->nextCategorySort($cid, $targetBid);
 
         $row['entry_id'] = $newEid;
         $row['entry_status'] = 'close';
@@ -230,7 +230,7 @@ class DuplicateEntry
         $row['entry_sort'] = $esort;
         $row['entry_user_sort'] = $usort;
         $row['entry_category_sort'] = $csort;
-        $row['entry_user_id'] = SUID;
+        $row['entry_user_id'] = $this->getUserId();
         $row['entry_blog_id'] = $targetBid;
         $SQL = SQL::newInsert('entry');
         foreach ($row as $fd => $val) {
@@ -255,7 +255,7 @@ class DuplicateEntry
             }
         }
         $SQL->addInsert('entry_approval', 'pre_approval');
-        $SQL->addInsert('entry_last_update_user_id', SUID);
+        $SQL->addInsert('entry_last_update_user_id', $this->getUserId());
         $DB->query($SQL->get(dsn()), 'exec');
 
         $SQL = SQL::newInsert('entry_rev');
@@ -274,7 +274,7 @@ class DuplicateEntry
             }
         }
         $SQL->addInsert('entry_rev_id', 1);
-        $SQL->addInsert('entry_rev_user_id', SUID);
+        $SQL->addInsert('entry_rev_user_id', $this->getUserId());
         $SQL->addInsert('entry_rev_datetime', date('Y-m-d H:i:s', REQUEST_TIME));
         $DB->query($SQL->get(dsn()), 'exec');
 
@@ -474,5 +474,17 @@ class DuplicateEntry
                 }
             }
         }
+    }
+
+    /**
+     * 複製したエントリーの所有者にするユーザー（ログイン中のユーザー）の ID。
+     *
+     * 定数 SUID はプロセスで一度しか決まらず、テストごとに変えられないため、差し替えられるメソッドにしている。
+     *
+     * @return int|null
+     */
+    protected function getUserId(): ?int
+    {
+        return SUID;
     }
 }

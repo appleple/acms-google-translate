@@ -7,3 +7,13 @@ node_modules
 
 # 配布 zip は release.yml が tag 時にビルドして GitHub Release へ公開するため管理外
 /build/
+
+.phpunit.cache
+.phpunit.result.cache
+/coverage/
+.phpstan.cache/
+/phpcs.xml
+/phpstan.neon
+
+# ローカル上書き用（コミットするのは *.dist のみ）
+/phpunit.xml

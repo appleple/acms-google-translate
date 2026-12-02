@@ -1,0 +1,52 @@
+name: Dependabot auto-merge
+
+# Why not pull_request + `gh pr merge --auto`: ブランチ保護（必須チェック）が無いリポジトリでは --auto が
+# CI を待たずに即マージしてしまう。Test ワークフローの完了を待つ workflow_run で、成功したものだけをマージする。
+on:
+  workflow_run:
+    workflows: [Test]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'pull_request'
+      && github.event.workflow_run.actor.login == 'dependabot[bot]'
+    steps:
+      - name: Merge dev dependencies, and minor and patch updates of runtime dependencies
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ -z "$PR_NUMBER" ]; then
+            echo "対応する PR が見つからないため、何もしません。"
+            exit 0
+          fi
+          # Test 完了後に PR が更新されていた場合（再 push・リベース）は、新しいコミットの結果を待つ
+          current_sha=$(gh pr view "$PR_NUMBER" --json headRefOid --jq .headRefOid)
+          if [ "$current_sha" != "$HEAD_SHA" ]; then
+            echo "PR が更新されているため、何もしません。"
+            exit 0
+          fi
+          title=$(gh pr view "$PR_NUMBER" --json title --jq .title)
+          # 開発用の依存（dependabot.yml の commit-message.prefix で印を付けている）は、配布物に入らず、
+          # Test の成功で壊れていないと分かるため、メジャー更新も含めてマージする
+          if [[ "$title" == "chore(dev):"* ]]; then
+            gh pr merge "$PR_NUMBER" --squash
+            exit 0
+          fi
+          # 実行時の依存は、「from 1.2.3 to 1.3.0」の形から、メジャーバージョンが同じものだけを対象にする。
+          # 読み取れないもの（グループ更新など）は人が確認する。
+          if [[ "$title" =~ from\ v?([0-9]+)[^\ ]*\ to\ v?([0-9]+) ]] && [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ]; then
+            gh pr merge "$PR_NUMBER" --squash
+          else
+            echo "メジャー更新、またはバージョンを読み取れないため、マージしません: $title"
+          fi

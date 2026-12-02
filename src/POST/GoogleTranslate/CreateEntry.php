@@ -40,13 +40,13 @@ class CreateEntry extends ACMS_POST_Entry_Duplicate
         try {
             $DB = DB::singleton(dsn());
             $newEid = $DB->query(SQL::nextval('entry_id', dsn()), 'seq');
-            if (enableApproval(BID, CID) && !sessionWithApprovalAdministrator(BID, CID)) {
+            if ($this->requiresApproval()) {
                 $duplicate->approvalDupe($originalEid, $newEid, $targetBid);
             } else {
                 $duplicate->dupe($originalEid, $newEid, $targetBid);
             }
             $this->createGoogleTranslateMetaData($originalEid, $newEid, $targetBid);
-            $this->fixCategory($newEid, CID, $targetBid);
+            $this->fixCategory($newEid, $this->getCategoryId(), $targetBid);
 
             if ($doGoogleTranslate) {
                 $this->googleTranslate($targetBid, $newEid);
@@ -83,7 +83,7 @@ class CreateEntry extends ACMS_POST_Entry_Duplicate
 
         foreach ($entryInfo['fields'] as $i => $field) {
             foreach ($field['value'] as $j => $value) {
-                $googleTranslate->addText($field['key'] . '_' . $i, $value);
+                $googleTranslate->addText($field['key'] . '_' . $i . '_' . $j, $value);
             }
         }
         $googleTranslate->translate();
@@ -94,7 +94,9 @@ class CreateEntry extends ACMS_POST_Entry_Duplicate
         foreach ($entryInfo['fields'] as $i => &$field) {
             $temp = [];
             foreach ($field['value'] as $j => $value) {
-                $temp[] = $googleTranslate->getText($field['key'] . '_' . $i);
+                // 空の値は翻訳の対象外（getText は false を返す）。値の数と順序を保つため、空のまま残す
+                $translated = $googleTranslate->getText($field['key'] . '_' . $i . '_' . $j);
+                $temp[] = $translated === false ? $value : $translated;
             }
             $field['value'] = $temp;
         }
@@ -281,25 +283,75 @@ class CreateEntry extends ACMS_POST_Entry_Duplicate
         if (BID != ACMS_RAM::entryBlog($originalEid)) {
             throw new \RuntimeException('不正なブログからの操作です。');
         }
+        $this->authorize($originalEid);
+        if (!$this->validate($originalEid)) {
+            throw new \RuntimeException('エントリーを複製する権限がありません。');
+        }
+        if ($this->engine->checkCategory($this->getCategoryId(), $targetBid) === false) {
+            throw new \RuntimeException('同じコードのカテゴリーがありません。もしくは、カテゴリのカスタムフィールドで例外設定をしてください。');
+        }
+    }
+
+    /**
+     * 元のエントリーを複製してよいユーザーか確かめる。許可されなければ例外を投げる。
+     *
+     * 権限の判定は、ログイン中のユーザーと所属ブログの定数（SUID / SBID）に依存し、テストごとに
+     * 変えられないため、差し替えられるメソッドにしている。
+     *
+     * @param int $originalEid
+     * @throws \RuntimeException
+     */
+    protected function authorize($originalEid): void
+    {
         if (roleAvailableUser()) {
             if (!roleAuthorization('entry_edit', BID, $originalEid)) {
                 throw new \RuntimeException('不正なアクセスです。');
             }
-        } else {
-            if (!sessionWithCompilation(BID, false)) {
-                if (!sessionWithContribution(BID, false)) {
-                    throw new \RuntimeException('不正なアクセスです。');
-                }
-                if (SUID <> ACMS_RAM::entryUser($originalEid) && !enableApproval(BID, CID)) {
-                    throw new \RuntimeException('不正なアクセスです。');
-                }
-            }
+            return;
         }
-        if (!$this->validate($originalEid)) {
-            throw new \RuntimeException('エントリーを複製する権限がありません。');
+        if (sessionWithCompilation(BID, false)) {
+            return;
         }
-        if ($this->engine->checkCategory(CID, $targetBid) === false) {
-            throw new \RuntimeException('同じコードのカテゴリーがありません。もしくは、カテゴリのカスタムフィールドで例外設定をしてください。');
+        if (!sessionWithContribution(BID, false)) {
+            throw new \RuntimeException('不正なアクセスです。');
         }
+        if ($this->getUserId() <> ACMS_RAM::entryUser($originalEid) && !enableApproval(BID, $this->getCategoryId())) {
+            throw new \RuntimeException('不正なアクセスです。');
+        }
+    }
+
+    /**
+     * 複製に承認が必要か（承認フローが有効で、ログイン中のユーザーが承認者ではない）。
+     *
+     * @return bool
+     */
+    protected function requiresApproval(): bool
+    {
+        $categoryId = $this->getCategoryId();
+        return enableApproval(BID, $categoryId) && !sessionWithApprovalAdministrator(BID, $categoryId);
+    }
+
+    /**
+     * 開いているカテゴリーの ID。
+     *
+     * 定数 CID はプロセスで一度しか決まらず、テストごとに変えられないため、差し替えられるメソッドにしている。
+     *
+     * @return int|null
+     */
+    protected function getCategoryId(): ?int
+    {
+        return CID;
+    }
+
+    /**
+     * ログイン中のユーザーの ID。
+     *
+     * 定数 SUID はプロセスで一度しか決まらず、テストごとに変えられないため、差し替えられるメソッドにしている。
+     *
+     * @return int|null
+     */
+    protected function getUserId(): ?int
+    {
+        return SUID;
     }
 }

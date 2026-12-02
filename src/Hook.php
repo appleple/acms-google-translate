@@ -24,17 +24,18 @@ class Hook
         if ($code = $engine->getLangCode(BID)) {
             $langCode = $code;
         }
+        $entryId = $this->getEntryId();
         if (
             1
-            && EID
+            && $entryId
             && $baseLangCode
             && $baseLangCode !== $langCode
         ) {
             try {
-                $translatedEntry = $engine->getEntryData(EID);
+                $translatedEntry = $engine->getEntryData($entryId);
                 if ($translatedEntry['status'] === 'complete') {
                     $langCode = $langCode . '-x-mtfrom-' . $baseLangCode;
-                    if (BID !== $baseBlogId && $translatedEntry['base_entry_id']) {
+                    if (BID !== (int)$baseBlogId && $translatedEntry['base_entry_id']) {
                         $globalVars->set('TRANSLATION_ORIGIN_URL', acmsLink([
                             'bid' => $baseBlogId,
                             'eid' => $translatedEntry['base_entry_id'],
@@ -47,5 +48,17 @@ class Hook
         }
         $globalVars->set('TRANSLATION_LANG_BASE_CODE', $baseLangCode);
         $globalVars->set('TRANSLATION_LANG_CODE', $langCode);
+    }
+
+    /**
+     * 開いているエントリーの ID。
+     *
+     * 定数 EID はプロセスで一度しか決まらず、テストごとに変えられないため、差し替えられるメソッドにしている。
+     *
+     * @return int|null
+     */
+    protected function getEntryId(): ?int
+    {
+        return EID;
     }
 }
