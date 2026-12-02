@@ -6,13 +6,21 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # 自動マージのワークフローが、開発用の依存を PR タイトルで見分ける（メジャー更新も自動マージする）
+    commit-message:
+      prefix: "chore(dev)"
   # 配布物に同梱される実行時の依存（google/cloud-translate など）
   - package-ecosystem: composer
     directory: /src
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+  # CI の道具なので、開発用の依存として扱う
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: "chore(dev)"
