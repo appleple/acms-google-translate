@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Acms\Plugins\GoogleTranslate\Tests\Integration\GET;
 
 use Acms\Plugins\GoogleTranslate\GET\GoogleTranslate\BlogList;
-use Acms\Plugins\GoogleTranslate\GET\GoogleTranslate\CategoryList;
 use Acms\Plugins\GoogleTranslate\GET\GoogleTranslate\Config;
 use Acms\Plugins\GoogleTranslate\GET\GoogleTranslate\EmptyModule;
 use Acms\Plugins\GoogleTranslate\ServiceProvider;
@@ -68,12 +67,5 @@ final class ModulesTest extends DatabaseTestCase
 
         $this->assertStringContainsString('English', $html);
         $this->assertGreaterThan(0, $baseBlogId);
-    }
-
-    #[Test]
-    #[TestDox('CategoryList は、何も出力しない')]
-    public function categoryListIsEmpty(): void
-    {
-        $this->assertSame('', $this->module(CategoryList::class, 'x')->get());
     }
 }

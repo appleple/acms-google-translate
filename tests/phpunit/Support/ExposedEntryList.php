@@ -15,6 +15,16 @@ use Acms\Plugins\GoogleTranslate\GET\GoogleTranslate\EntryList;
 final class ExposedEntryList extends EntryList
 {
     /**
+     * 開いているエントリー（本番では定数 EID で決まり、テストごとに変えられない）。
+     */
+    public ?int $openedEntryId = null;
+
+    protected function getEntryId(): ?int
+    {
+        return $this->openedEntryId;
+    }
+
+    /**
      * @return array{label: string, code: string}
      */
     public function label(string $status): array

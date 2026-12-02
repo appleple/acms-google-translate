@@ -82,7 +82,6 @@ class ServiceProvider extends ACMS_App
 
         $inject = InjectTemplate::singleton();
         $inject->add('admin-entry-editor-top', PLUGIN_DIR . 'GoogleTranslate/template/admin/entry/editor/top.html');
-        $inject->add('admin-category-field', PLUGIN_DIR . 'GoogleTranslate/template/admin/category/field.html');
 
         if (ADMIN === 'app_' . $this->menu) {
             $inject->add('admin-main', PLUGIN_DIR . 'GoogleTranslate/template/admin/main.html');

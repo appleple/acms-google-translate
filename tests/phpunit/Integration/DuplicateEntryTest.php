@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Acms\Plugins\GoogleTranslate\Tests\Integration;
 
 use Acms\Plugins\GoogleTranslate\DuplicateEntry;
+use Acms\Plugins\GoogleTranslate\Tests\Support\DuplicateEntryAsUser;
 use Acms\Plugins\GoogleTranslate\ServiceProvider;
 use Acms\Plugins\GoogleTranslate\Tests\Support\ForgetsConfigCache;
 use Acms\Plugins\GoogleTranslate\Tests\Support\PluginSeeder;
@@ -71,7 +72,7 @@ final class DuplicateEntryTest extends DatabaseTestCase
         Common::saveField('eid', $entryId, $field);
         $newEntryId = $this->newEntryId();
 
-        (new DuplicateEntry())->dupe($entryId, $newEntryId, $this->englishBlogId);
+        $this->duplicate()->dupe($entryId, $newEntryId, $this->englishBlogId);
 
         $copy = $this->entry($newEntryId);
         $this->assertNotNull($copy);
@@ -92,7 +93,7 @@ final class DuplicateEntryTest extends DatabaseTestCase
         \Acms\TestingFramework\Seeder\RelationshipSeeder::seed($entryId, $relatedEntryId);
         $newEntryId = $this->newEntryId();
 
-        (new DuplicateEntry())->dupe($entryId, $newEntryId, $this->englishBlogId);
+        $this->duplicate()->dupe($entryId, $newEntryId, $this->englishBlogId);
 
         $sql = SQL::newSelect('relationship');
         $sql->addWhereOpr('relation_id', $newEntryId);
@@ -111,7 +112,7 @@ final class DuplicateEntryTest extends DatabaseTestCase
         GeoSeeder::seed(BID, ['geo_eid' => $entryId]);
         $newEntryId = $this->newEntryId();
 
-        (new DuplicateEntry())->dupe($entryId, $newEntryId, $this->englishBlogId);
+        $this->duplicate()->dupe($entryId, $newEntryId, $this->englishBlogId);
 
         $tagSql = SQL::newSelect('tag');
         $tagSql->addWhereOpr('tag_entry_id', $newEntryId);
@@ -139,7 +140,7 @@ final class DuplicateEntryTest extends DatabaseTestCase
         $entryId = EntrySeeder::seed(BID, $this->userId, null);
         $newEntryId = $this->newEntryId();
 
-        (new DuplicateEntry())->dupe($entryId, $newEntryId, 0);
+        $this->duplicate()->dupe($entryId, $newEntryId, 0);
 
         $this->assertSame(BID, (int)$this->entry($newEntryId)['entry_blog_id']);
     }
@@ -151,12 +152,25 @@ final class DuplicateEntryTest extends DatabaseTestCase
         $entryId = EntrySeeder::seed(BID, $this->userId, null, ['entry_title' => '承認']);
         $newEntryId = $this->newEntryId();
 
-        (new DuplicateEntry())->approvalDupe($entryId, $newEntryId, $this->englishBlogId);
+        $this->duplicate()->approvalDupe($entryId, $newEntryId, $this->englishBlogId);
 
         $copy = $this->entry($newEntryId);
         $this->assertNotNull($copy);
         $this->assertSame('pre_approval', $copy['entry_approval']);
         $this->assertSame('close', $copy['entry_status']);
+    }
+
+    #[Test]
+    #[TestDox('approvalDupe は、表示順を複製先ブログの末尾にする（dupe と同じ）')]
+    public function approvalDupeSortsAtEndOfTargetBlog(): void
+    {
+        $entryId = EntrySeeder::seed(BID, $this->userId, null, ['entry_sort' => 3]);
+        EntrySeeder::seed($this->englishBlogId, $this->userId, null, ['entry_sort' => 10]);
+        $newEntryId = $this->newEntryId();
+
+        $this->duplicate()->approvalDupe($entryId, $newEntryId, $this->englishBlogId);
+
+        $this->assertSame(11, (int)$this->entry($newEntryId)['entry_sort']);
     }
 
     #[Test]
@@ -240,5 +254,10 @@ final class DuplicateEntryTest extends DatabaseTestCase
             [(string)$translatedCategoryId, (string)$aloneCategoryId],
             array_map('strval', $field->getArray('related_category'))
         );
+    }
+
+    private function duplicate(): DuplicateEntryAsUser
+    {
+        return new DuplicateEntryAsUser($this->userId);
     }
 }

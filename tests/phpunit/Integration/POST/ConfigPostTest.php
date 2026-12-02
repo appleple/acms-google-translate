@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Acms\Plugins\GoogleTranslate\Tests\Integration\POST;
 
 use Acms\Plugins\GoogleTranslate\POST\GoogleTranslate\Config;
-use Acms\Plugins\GoogleTranslate\Tests\Support\Administrator;
 use Acms\Plugins\GoogleTranslate\Tests\Support\ForgetsConfigCache;
 use Acms\Services\Facades\Database as DB;
 use Acms\TestingFramework\DatabaseTestCase;
@@ -16,7 +15,7 @@ use PHPUnit\Framework\Attributes\TestDox;
 use SQL;
 
 /**
- * 設定画面の保存（post）。管理者としてログインした状態で、フォームの送信内容を与えて確かめる。
+ * 設定画面の保存（post）。管理者として扱い、フォームの送信内容を与えて確かめる。
  */
 final class ConfigPostTest extends DatabaseTestCase
 {
@@ -26,7 +25,6 @@ final class ConfigPostTest extends DatabaseTestCase
 
     protected function setUpDatabase(): void
     {
-        Administrator::seed();
         $this->englishBlogId = BlogSeeder::seed(['blog_name' => 'en']);
     }
 
@@ -41,7 +39,13 @@ final class ConfigPostTest extends DatabaseTestCase
         foreach ($post as $key => $value) {
             $postParameter->set($key, $value);
         }
-        $handler = new Config();
+        // 管理者かどうかの判定はログイン中のユーザーの定数（SUID / SBID）に依存し、テストごとに変えられないため、許可する
+        $handler = new class extends Config {
+            protected function isAdministrator(): bool
+            {
+                return true;
+            }
+        };
         $handler->Post = $postParameter;
         $reflection = new \ReflectionClass(\ACMS_POST::class);
         foreach (['errors', 'messages', 'systemErrors'] as $property) {

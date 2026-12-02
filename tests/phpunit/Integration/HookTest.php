@@ -57,11 +57,11 @@ final class HookTest extends DatabaseTestCase
         $userId = UserSeeder::seed($baseBlogId);
         PluginSeeder::relatedBlog($baseBlogId, BID, 'English', 'en');
         $baseEntryId = EntrySeeder::seed($baseBlogId, $userId, null);
-        PluginSeeder::currentEntry(BID, $userId);
-        PluginSeeder::relatedEntry($baseEntryId, EID, BID, 'complete');
+        $entryId = EntrySeeder::seed(BID, $userId, null);
+        PluginSeeder::relatedEntry($baseEntryId, $entryId, BID, 'complete');
         $globalVars = new Field();
 
-        (new Hook())->extendsGlobalVars($globalVars);
+        $this->hookOpening($entryId)->extendsGlobalVars($globalVars);
 
         $this->assertSame('en-x-mtfrom-ja', $globalVars->get('TRANSLATION_LANG_CODE'));
         $this->assertSame('yes', $globalVars->get('TRANSLATED_BY_GOOGLE'));
@@ -76,11 +76,11 @@ final class HookTest extends DatabaseTestCase
         $userId = UserSeeder::seed($baseBlogId);
         PluginSeeder::relatedBlog($baseBlogId, BID, 'English', 'en');
         $baseEntryId = EntrySeeder::seed($baseBlogId, $userId, null);
-        PluginSeeder::currentEntry(BID, $userId);
-        PluginSeeder::relatedEntry($baseEntryId, EID, BID, 'candidate');
+        $entryId = EntrySeeder::seed(BID, $userId, null);
+        PluginSeeder::relatedEntry($baseEntryId, $entryId, BID, 'candidate');
         $globalVars = new Field();
 
-        (new Hook())->extendsGlobalVars($globalVars);
+        $this->hookOpening($entryId)->extendsGlobalVars($globalVars);
 
         $this->assertSame('en', $globalVars->get('TRANSLATION_LANG_CODE'));
         $this->assertSame('', $globalVars->get('TRANSLATED_BY_GOOGLE'));
@@ -94,8 +94,25 @@ final class HookTest extends DatabaseTestCase
         PluginSeeder::relatedBlog($baseBlogId, BID, 'English', 'en');
         $globalVars = new Field();
 
-        (new Hook())->extendsGlobalVars($globalVars);
+        $this->hookOpening(PHP_INT_MAX)->extendsGlobalVars($globalVars);
 
         $this->assertSame('en', $globalVars->get('TRANSLATION_LANG_CODE'));
+    }
+
+    /**
+     * 指定したエントリーを開いている状態の Hook（開いているエントリーは定数 EID で決まり、テストごとに変えられない）。
+     */
+    private function hookOpening(?int $entryId): Hook
+    {
+        return new class ($entryId) extends Hook {
+            public function __construct(private readonly ?int $openedEntryId)
+            {
+            }
+
+            protected function getEntryId(): ?int
+            {
+                return $this->openedEntryId;
+            }
+        };
     }
 }

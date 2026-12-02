@@ -18,15 +18,6 @@ declare(strict_types=1);
 // 未設定だと acmsLink() が「http:///…」のような不正な URL を作る。コアの起動前にホスト名を与える。
 $_SERVER['HTTP_HOST'] ??= 'example.test';
 
-// エントリーの複製は、複製したエントリーの所有者へ SUID（ログイン中のユーザー ID）を入れる。
-// フレームワークの既定は null で NOT NULL 制約に違反するため、先に定義して、ログイン済みの状態を模す。
-define('SUID', 1);
-// ログイン中のユーザーの所属ブログ。権限の判定（sessionWith...）は SUID と SBID の両方を見る。
-define('SBID', 1);
-// 開いているエントリー。表示モジュールや Hook は、これを基準に動く。テストは、この ID のエントリーを作ってから使う
-// （フレームワークの乱数の ID は 1,000,000 までなので、重ならない値にする）。
-define('EID', 2000000);
-
 require_once __DIR__ . '/../../vendor/ablogcms/testing-framework/bootstrap.php';
 
 // docker-compose.yml は src/ を、本体のプラグイン置き場（ACMS_ROOT/extension/plugins/GoogleTranslate）へも

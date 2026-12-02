@@ -9,7 +9,7 @@ use Acms\Plugins\GoogleTranslate\GoogleTranslate;
 use Acms\Plugins\GoogleTranslate\Models\Entry;
 use Acms\Plugins\GoogleTranslate\POST\GoogleTranslate\CreateEntry;
 use Acms\Plugins\GoogleTranslate\ServiceProvider;
-use Acms\Plugins\GoogleTranslate\Tests\Support\Administrator;
+use Acms\Plugins\GoogleTranslate\Tests\Support\DuplicateEntryAsUser;
 use Acms\Plugins\GoogleTranslate\Tests\Support\FakeTranslationClient;
 use Acms\Plugins\GoogleTranslate\Tests\Support\ForgetsConfigCache;
 use Acms\Plugins\GoogleTranslate\Tests\Support\PluginSeeder;
@@ -46,6 +46,40 @@ final class CreateEntryTest extends DatabaseTestCase
     private function handler(): object
     {
         $handler = new class extends CreateEntry {
+            /** 操作しているユーザー。本番では定数 SUID で決まり、テストごとに変えられない。 */
+            public ?int $actingUserId = null;
+
+            /** false にすると、本体の権限の判定（authorize）をそのまま通す。 */
+            public bool $skipAuthorization = true;
+
+            protected function getUserId(): ?int
+            {
+                return $this->actingUserId;
+            }
+
+            protected function getCategoryId(): ?int
+            {
+                return null;
+            }
+
+            protected function requiresApproval(): bool
+            {
+                return false;
+            }
+
+            protected function authorize($originalEid): void
+            {
+                if (!$this->skipAuthorization) {
+                    parent::authorize($originalEid);
+                }
+            }
+
+            // 複製の可否は本体（ACMS_POST_Entry_Duplicate）の判定で、ログイン中のユーザーに依存するため、常に許可する
+            protected function validate($eid)
+            {
+                return true;
+            }
+
             public function useEngine(Engine $engine): void
             {
                 $this->engine = $engine;
@@ -88,6 +122,7 @@ final class CreateEntryTest extends DatabaseTestCase
             }
         };
         $handler->useEngine(new Engine());
+        $handler->actingUserId = $this->userId;
         return $handler;
     }
 
@@ -136,26 +171,20 @@ final class CreateEntryTest extends DatabaseTestCase
     public function validateRejectsWithoutPermission(): void
     {
         $entryId = EntrySeeder::seed(BID, $this->userId, null);
-        // 管理者のテストが静的キャッシュへ読み込んだ状態に左右されないよう、購読者としてログインしている状態にする
-        \ACMS_RAM::user(SUID, ['user_id' => SUID, 'user_auth' => 'subscriber', 'user_blog_id' => BID]);
-        \ACMS_RAM::cacheDelete();
+        $handler = $this->handler();
+        $handler->skipAuthorization = false;
 
-        try {
-            $this->handler()->validateRequest($this->englishBlogId, $entryId);
-            $this->fail('例外が投げられるはず');
-        } catch (\RuntimeException $e) {
-            $this->assertSame('不正なアクセスです。', $e->getMessage());
-        } finally {
-            \ACMS_RAM::user(SUID, null);
-            \ACMS_RAM::cacheDelete();
-        }
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('不正なアクセスです。');
+
+        $handler->validateRequest($this->englishBlogId, $entryId);
     }
 
     #[Test]
     #[TestDox('管理者なら、翻訳先ブログへ複製したうえで、機械翻訳した内容を取り込む')]
     public function postDuplicatesAndTranslates(): void
     {
-        Administrator::seed();
+        $this->useDuplicateAsLoggedInUser();
         $this->seedConfig(BID, 'translationFieldName', 'caption');
         Application::bind('google_translate.google.translate', function () {
             return new GoogleTranslate(new FakeTranslationClient(), 'parent');
@@ -188,10 +217,67 @@ final class CreateEntryTest extends DatabaseTestCase
     }
 
     #[Test]
+    #[TestDox('複数の値を持つフィールドは、値ごとに翻訳する')]
+    public function postTranslatesEveryValueOfMultiValueField(): void
+    {
+        $this->useDuplicateAsLoggedInUser();
+        $this->seedConfig(BID, 'translationFieldName', 'tags');
+        Application::bind('google_translate.google.translate', function () {
+            return new GoogleTranslate(new FakeTranslationClient(), 'parent');
+        });
+        $originalEntryId = EntrySeeder::seed(BID, $this->userId, null);
+        $field = new Field();
+        $field->add('tags', 'one');
+        $field->add('tags', 'two');
+        Common::saveField('eid', $originalEntryId, $field);
+        $handler = $this->handler();
+        $handler->setUpRequest([
+            'target_bid' => (string)$this->englishBlogId,
+            'original_eid' => (string)$originalEntryId,
+            'do_google_translate' => '1',
+        ]);
+
+        $handler->post();
+
+        $this->assertSame([], $handler->errorMessages());
+        $translated = Entry::find($this->translatedEntryId($originalEntryId));
+        $this->assertInstanceOf(Entry::class, $translated);
+        $this->assertSame(['[翻訳]one', '[翻訳]two'], $translated->fields->getArray('tags'));
+    }
+
+    #[Test]
+    #[TestDox('翻訳の対象にならない値（0 など）は、そのまま取り込む')]
+    public function postKeepsUntranslatableValue(): void
+    {
+        $this->useDuplicateAsLoggedInUser();
+        $this->seedConfig(BID, 'translationFieldName', 'tags');
+        Application::bind('google_translate.google.translate', function () {
+            return new GoogleTranslate(new FakeTranslationClient(), 'parent');
+        });
+        $originalEntryId = EntrySeeder::seed(BID, $this->userId, null);
+        $field = new Field();
+        $field->add('tags', 'one');
+        $field->add('tags', '0');
+        Common::saveField('eid', $originalEntryId, $field);
+        $handler = $this->handler();
+        $handler->setUpRequest([
+            'target_bid' => (string)$this->englishBlogId,
+            'original_eid' => (string)$originalEntryId,
+            'do_google_translate' => '1',
+        ]);
+
+        $handler->post();
+
+        $translated = Entry::find($this->translatedEntryId($originalEntryId));
+        $this->assertInstanceOf(Entry::class, $translated);
+        $this->assertSame(['[翻訳]one', '0'], $translated->fields->getArray('tags'));
+    }
+
+    #[Test]
     #[TestDox('管理者なら、翻訳せずに複製だけもできる')]
     public function postDuplicatesWithoutTranslation(): void
     {
-        Administrator::seed();
+        $this->useDuplicateAsLoggedInUser();
         $originalEntryId = EntrySeeder::seed(BID, $this->userId, null, ['entry_title' => '原文タイトル']);
         $handler = $this->handler();
         $handler->setUpRequest([
@@ -212,7 +298,7 @@ final class CreateEntryTest extends DatabaseTestCase
     #[TestDox('翻訳の処理で例外になれば、エラーを積む')]
     public function postReportsFailureDuringTranslation(): void
     {
-        Administrator::seed();
+        $this->useDuplicateAsLoggedInUser();
         Application::bind('google_translate.google.translate', function () {
             throw new \RuntimeException('translation failed');
         });
@@ -288,5 +374,18 @@ final class CreateEntryTest extends DatabaseTestCase
         $sql = SQL::newSelect('entry');
         $sql->addWhereOpr('entry_id', $entryId);
         $this->assertSame($baseCategoryId, (int)DB::query($sql->get(dsn()), 'row')['entry_category_id']);
+    }
+
+    private function useDuplicateAsLoggedInUser(): void
+    {
+        Application::bind('google_translate.duplicate', fn () => new DuplicateEntryAsUser($this->userId));
+    }
+
+    private function translatedEntryId(int $originalEntryId): int
+    {
+        $sql = SQL::newSelect('google_translate_entry');
+        $sql->addWhereOpr('base_entry_id', $originalEntryId);
+        $sql->addWhereOpr('relation_bid', $this->englishBlogId);
+        return (int)DB::query($sql->get(dsn()), 'row')['relation_eid'];
     }
 }
