@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/phpunit/bootstrap.php"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <!-- DB を使わない純粋ロジック（Acms\TestingFramework\TestCase）。 -->
+        <testsuite name="Unit">
+            <directory>tests/phpunit/Unit</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">src</directory>
+        </include>
+        <exclude>
+            <directory>src/vendor</directory>
+        </exclude>
+    </source>
+    <php>
+        <!--
+            a-blog cms 本体のルート。Docker（appleple/acms イメージ）ではコンテナ内の /var/www/html。
+            ローカルで別パスの本体を使う場合は、この .dist をコピーした phpunit.xml（git 無視）で上書きする。
+        -->
+        <env name="ACMS_ROOT" value="/var/www/html"/>
+    </php>
+</phpunit>
