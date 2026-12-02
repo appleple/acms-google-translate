@@ -125,10 +125,10 @@ class Engine
     /**
      * エントリーのレスポンスデータ組み立て
      *
-     * @param int $entry
-     * @param array $targetField
+     * @param array<string, mixed> $entry
+     * @param array<int, string> $targetField
      * @param bool $detail
-     * @return array
+     * @return array<string, mixed>
      */
     public function buildEntryData($entry, $targetField, $detail = true)
     {
@@ -195,9 +195,9 @@ class Engine
 
     /**
      * 対応するカテゴリーが存在するかチェック
-     * @param $cid
-     * @param $targetBid
-     * @return bool
+     * @param int|null $cid
+     * @param int $targetBid
+     * @return int|string|false|null 対応するカテゴリー ID。無ければ false、元のカテゴリーが無ければ null
      */
     public function checkCategory($cid, $targetBid)
     {
@@ -252,6 +252,8 @@ class Engine
     {
         $SQL = SQL::newSelect('category');
         ACMS_Filter::categoryTree($SQL, $cid, 'self-ancestor');
+        // 親から順に作らないと、親子が逆さまに複製される（ID の大小は階層の深さを表さない）
+        $SQL->setOrder('category_left');
         $all = DB::query($SQL->get(dsn()), 'all');
 
         $parentCid = 0;

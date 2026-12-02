@@ -1,0 +1,37 @@
+# GoogleTranslate プラグインの開発・テスト環境。
+# 本体同梱の appleple/acms イメージに、このプラグインを extension/plugins/ へバインドマウントする。
+services:
+  acms:
+    image: appleple/acms:${ACMS_IMAGE_TAG:-3.2-php8.5}
+    ports:
+      - '8080:80'
+    environment:
+      ACMS_DB_HOST: db
+      ACMS_DB_NAME: acms
+      ACMS_DB_USER: acms
+      ACMS_DB_PASS: acms
+    volumes:
+      # 本番コードは src/。プラグイン本体としてデプロイされる。
+      - ./src:/var/www/html/extension/plugins/GoogleTranslate
+      # リポジトリ全体（composer.json / tests/ / src/）。composer とテストはここから実行する。
+      - .:/workspace
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: acms
+      MYSQL_USER: acms
+      MYSQL_PASSWORD: acms
+      MYSQL_ROOT_PASSWORD: root
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uroot', '-proot']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db-data:/var/lib/mysql
+
+volumes:
+  db-data:

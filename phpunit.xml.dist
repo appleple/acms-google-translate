@@ -11,6 +11,10 @@
         <testsuite name="Unit">
             <directory>tests/phpunit/Unit</directory>
         </testsuite>
+        <!-- DB を使う統合テスト（Acms\TestingFramework\DatabaseTestCase。トランザクションで自動ロールバック）。 -->
+        <testsuite name="Integration">
+            <directory>tests/phpunit/Integration</directory>
+        </testsuite>
     </testsuites>
     <source>
         <include>

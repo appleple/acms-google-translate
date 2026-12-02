@@ -9,6 +9,11 @@ node_modules
 /build/
 
 .phpunit.cache
+.phpunit.result.cache
+/coverage/
+.phpstan.cache/
+/phpcs.xml
+/phpstan.neon
 
 # ローカル上書き用（コミットするのは *.dist のみ）
 /phpunit.xml
